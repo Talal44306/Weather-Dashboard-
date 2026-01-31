@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☀️ Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fas fa-sun"></i> Weather Dashboard</h1>
+        <p class="subtitle">Real-time weather updates for any city</p>
+    </header>
+    
+    <!-- Main container for entire page -->
+    <div class="container">
+        
+        <!-- Search section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Enter city name">
+                <button id="search-button">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button id="toggle-unit-btn"> 
+                    <i class="fas fa-temperature-low"></i>
+                    °C / °F
+                </button>
+            </div>
+        </div>
+        </div>
+
+        <!-- Current Weather Card -->
+        <div class="current-weather">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2 id="current-city">Loading...</h2>
+                    <p id="current-date">--</p>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temp-display">
+                        <div class="current-temp">
+                            <span id="current-temp">--</span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-condition">
+                            <div class="condition-icon" id="current-icon">
+                                <i class="fas fa-question"></i>
+                            </div>
+                            <p id="current-condition">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div>
+                                <p>Wind</p>
+                                <p id="wind-speed">-- km/h</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-droplet"></i>
+                            <div>
+                                <p>Humidity</p>
+                                <p id="humidity">-- %</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-gauge"></i>
+                            <div>
+                                <p>Pressure</p>
+                                <p id="pressure">-- mb</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-sun"></i>
+                            <div>
+                                <p>UV Index</p>
+                                <p id="uv-index">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search history section -->
+        <div class="search-history">
+            <h3><i class="fas fa-history"></i> Recent Searches</h3>
+            <div id="history-list">
+                <p class="empty-list">No recent searches</p>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-section">
+            <h2><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h2>
+            <div class="forecast-container" id="forecast-container">
+                <div class="forecast-loading">
+                    <i class="fas fa-cloud-sun fa-spin"></i>
+                    <p>Loading forecast...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hourly Forecast -->
+        <div class="hourly-section">
+            <h2><i class="fas fa-clock"></i> Hourly Forecast</h2>
+            <div class="hourly-container" id="hourly-container">
+                <div class="hourly-loading">
+                    <i class="fas fa-sun fa-spin"></i>
+                    <p>Loading hourly data...</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> by Talal</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>

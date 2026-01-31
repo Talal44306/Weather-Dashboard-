@@ -1,0 +1,489 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+/*box-sizing: border-box makes padding/borders included in element width
+
+    Gradient background creates visual appeal
+
+    min-height: 100vh ensures full viewport height
+
+    Centered container with max-width for large screens */
+body{
+    font-family:  'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ad5b21 0%, #2e4382 50%, #11169d 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container{
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.header{
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/*backdrop-filter: blur(10px) creates a glassmorphism effect
+
+box-shadow adds depth to the design
+
+gap: 15px adds space between icon and text (CSS Grid/Flexbox gap property)
+
+Responsive font sizing*/
+.header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #ffffff, #e0f2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header .subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 10px;
+    font-weight: 300;
+}
+/*CSS Grid creates a responsive two-column layout
+
+1fr 2fr means right panel is twice as wide as left
+
+Media query changes to single column on smaller screens
+
+gap adds space between grid items*/
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+@media (max-width: 1100px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+/* display: flex creates horizontal layout for search box
+
+flex: 1 makes input take remaining space
+
+:focus pseudo-class improves accessibility
+
+transition creates smooth hover effects
+
+transform: translateY(-3px) creates button lift effect*/
+.search-section{
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    padding: 25px;
+    margin: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+#city-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    background: white;
+}
+
+#city-input:focus {
+    outline: none;
+    border-color: #2575fc;
+    box-shadow: 0 0 10px rgba(37, 117, 252, 0.3);
+    background: rgba(37, 117, 252, 0.02);
+}
+
+#search-button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, rgba(37, 117, 252, 0.2), rgba(106, 17, 203, 0.2));
+    color: white;
+    border: 2px solid rgba(37, 117, 252, 0.5);
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+#search-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+    background: linear-gradient(135deg, rgba(37, 117, 252, 0.3), rgba(106, 17, 203, 0.3));
+}
+
+#search-button:active {
+    transform: translateY(-1px);
+}
+
+#toggle-unit-btn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, rgba(37, 117, 252, 0.2), rgba(106, 17, 203, 0.2));
+    color: white;
+    border: 2px solid rgba(37, 117, 252, 0.5);
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    /*transition: all 0.3s;*/
+     transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+#toggle-unit-btn:hover {
+    border-color: #2575fc;
+    background: linear-gradient(135deg, rgba(37, 117, 252, 0.3), rgba(106, 17, 203, 0.3));
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+    transform: translateY(-3px);
+}
+#toggle-unit-btn:active {
+    transform: translateY(-1px);
+}
+
+#search-btn {
+    padding: 15px 25px;
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#search-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+    background: linear-gradient(135deg, rgba(37, 117, 252, 0.3), rgba(106, 17, 203, 0.3));
+}
+.search-history{
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    margin: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+/*Nested CSS selectors (.current-weather .weather-card)
+
+line-height: 1 removes extra space around large text
+
+CSS Grid for weather details (2×2 layout)
+
+Hover effects with transform for interactive feel*/
+.current-weather .weather-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.temp-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.current-temp {
+    display: flex;
+    align-items: flex-start;
+}
+
+.current-temp span:first-child {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: transform 0.3s, background 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.detail-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+/*repeat(5, 1fr) creates 5 equal columns for 5-day forecast
+
+overflow-x: auto enables horizontal scrolling for hourly forecast
+
+Custom scrollbar styling for better UX
+
+CSS Grid vs Flexbox: Grid for structured layouts, Flexbox for one-dimensional layouts*/
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.forecast-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.forecast-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(37, 117, 252, 0.3);
+}
+
+.hourly-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 15px;
+}
+
+.hourly-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.hourly-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.hourly-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    border-radius: 10px;
+}
+
+.hourly-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to right, #1a5fdb, #5a0bbb);
+}
+/*Mobile-first responsive design approach
+
+Breakpoints: 1300px, 1100px, 768px, 480px
+
+flex-direction: column stacks elements vertically on mobile
+
+Progressive enhancement for different screen sizes*/
+
+.weather-header {
+    margin-bottom: 25px;
+}
+
+.weather-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.weather-header p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.condition-icon {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.weather-condition p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.unit {
+    font-size: 2rem;
+    margin-left: 10px;
+    color: #ffffff;
+}
+
+.forecast-section,
+.hourly-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border-radius: 20px;
+    padding: 30px;
+    margin: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.forecast-section h2,
+.hourly-section h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.forecast-section h2 i,
+.hourly-section h2 i {
+    color: white;
+}
+
+.hourly-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 100px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    color: white;
+}
+
+.hourly-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.forecast-loading,
+.hourly-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.forecast-loading i,
+.hourly-loading i {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.empty-list {
+    text-align: center;
+    color: #ffffff;
+    padding: 20px;
+    font-size: 0.95rem;
+}
+
+.search-history h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-history h3 i {
+    color: #ffffff;
+}
+
+#history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-size: 0.9rem;
+}
+
+.history-tag:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+}
+
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+}
+
+.footer i {
+    color: #ff4757;
+    margin: 0 5px;
+}
+
+@media (max-width: 1300px) {
+    .forecast-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .temp-display {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
